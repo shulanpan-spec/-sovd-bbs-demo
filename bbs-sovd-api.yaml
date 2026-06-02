@@ -1,0 +1,348 @@
+openapi: 3.1.0
+info:
+  title: BBS SOVD Server
+  description: Service-Oriented Vehicle Diagnostics server simulating a Battery-Backed
+    Sounder (BBS) ECU connected via LIN bus.
+  version: 1.0.0
+paths:
+  /auth/token:
+    post:
+      tags:
+      - Auth
+      summary: Get access token
+      description: Demo token endpoint. Any non-empty client_id/secret is accepted.
+      operationId: get_token_auth_token_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /sovd/v1:
+    get:
+      tags:
+      - Discovery
+      summary: Resource tree
+      operationId: get_resource_tree_sovd_v1_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /sovd/v1/components/bbs:
+    get:
+      tags:
+      - Discovery
+      summary: BBS component capabilities
+      operationId: get_bbs_component_sovd_v1_components_bbs_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /sovd/v1/components/bbs/data:
+    get:
+      tags:
+      - Data
+      summary: List data items
+      operationId: list_data_sovd_v1_components_bbs_data_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /sovd/v1/components/bbs/data/supply-voltage:
+    get:
+      tags:
+      - Data
+      summary: Read supply voltage
+      operationId: get_supply_voltage_sovd_v1_components_bbs_data_supply_voltage_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /sovd/v1/components/bbs/data/alarm-status:
+    get:
+      tags:
+      - Data
+      summary: Read alarm status
+      operationId: get_alarm_status_sovd_v1_components_bbs_data_alarm_status_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /sovd/v1/components/bbs/data/alarm-volume:
+    get:
+      tags:
+      - Data
+      summary: Read alarm volume
+      operationId: get_alarm_volume_sovd_v1_components_bbs_data_alarm_volume_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+    put:
+      tags:
+      - Data
+      summary: Set alarm volume  [auth required]
+      operationId: set_alarm_volume_sovd_v1_components_bbs_data_alarm_volume_put
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlarmVolumeBody'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - HTTPBearer: []
+  /sovd/v1/components/bbs/faults:
+    get:
+      tags:
+      - Faults
+      summary: Read DTCs
+      operationId: get_faults_sovd_v1_components_bbs_faults_get
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Status
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - Faults
+      summary: Clear all DTCs  [auth required]
+      operationId: clear_faults_sovd_v1_components_bbs_faults_delete
+      security:
+      - HTTPBearer: []
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /sovd/v1/components/bbs/operations:
+    get:
+      tags:
+      - Operations
+      summary: List available operations
+      operationId: list_operations_sovd_v1_components_bbs_operations_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /sovd/v1/components/bbs/operations/trigger-alarm:
+    post:
+      tags:
+      - Operations
+      summary: Trigger alarm output  [auth required]
+      operationId: trigger_alarm_sovd_v1_components_bbs_operations_trigger_alarm_post
+      responses:
+        '202':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+      security:
+      - HTTPBearer: []
+  /sovd/v1/components/bbs/operations/self-test:
+    post:
+      tags:
+      - Operations
+      summary: Run self-test (async)  [auth required]
+      operationId: self_test_sovd_v1_components_bbs_operations_self_test_post
+      responses:
+        '202':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+      security:
+      - HTTPBearer: []
+  /sovd/v1/components/bbs/operations/{op_id}/status:
+    get:
+      tags:
+      - Operations
+      summary: Poll operation status
+      operationId: get_operation_status_sovd_v1_components_bbs_operations__op_id__status_get
+      parameters:
+      - name: op_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Op Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /sovd/v1/components/bbs/modes:
+    get:
+      tags:
+      - Modes
+      summary: Read current mode
+      operationId: get_modes_sovd_v1_components_bbs_modes_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /sovd/v1/components/bbs/modes/activate:
+    post:
+      tags:
+      - Modes
+      summary: Switch operating mode  [auth required]
+      operationId: activate_mode_sovd_v1_components_bbs_modes_activate_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModeBody'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - HTTPBearer: []
+components:
+  schemas:
+    AlarmVolumeBody:
+      properties:
+        value:
+          type: integer
+          title: Value
+      type: object
+      required:
+      - value
+      title: AlarmVolumeBody
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    ModeBody:
+      properties:
+        mode:
+          type: string
+          enum:
+          - Normal
+          - Alarm
+          - Sleep
+          title: Mode
+      type: object
+      required:
+      - mode
+      title: ModeBody
+    TokenRequest:
+      properties:
+        client_id:
+          type: string
+          title: Client Id
+        client_secret:
+          type: string
+          title: Client Secret
+      type: object
+      required:
+      - client_id
+      - client_secret
+      title: TokenRequest
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+  securitySchemes:
+    HTTPBearer:
+      type: http
+      scheme: bearer
